@@ -31,12 +31,19 @@ Events.onTrainerPartyLoad += proc { |_sender, trainer|
   end
 
   avarage_level = trainer.party_avarage_level
-  for pokemon in trainer.party do
+  trainer_version = trainer.key[2]
+  trainer_version = 0 if trainer_version.nil?
+  trainer_data = GameData::Trainer.try_get(trainer.key[0], trainer.key[1], trainer_version)
+
+  trainer.party.each_with_index do |pokemon, index|
+    # Checks if moves were defined in the pbs for this pokemon
+    should_update_moves = trainer_data.nil? || trainer_data.pokemon[index][:moves].nil? || trainer_data.pokemon[index][:moves].empty?
+
     if AutomaticLevelScaling.settings[:proportional_scaling]
       difference_from_average = pokemon.level - avarage_level
-      pokemon.scale(AutomaticLevelScaling.getScaledLevel + difference_from_average)
+      pokemon.scale(AutomaticLevelScaling.getScaledLevel + difference_from_average, should_update_moves)
     else
-      pokemon.scale
+      pokemon.scale(nil, should_update_moves)
     end
   end
 
@@ -64,11 +71,9 @@ Events.onEndBattle += proc { |_sender, e|
   end
 }
 
-# Resets settings after battle if they are temporaray
+# Resets settings after battle if they are temporary
 Events.onEndBattle += proc { |_sender, e|
-  if AutomaticLevelScaling.settings[:temporary]
-    AutomaticLevelScaling.setSettings
-  end
+  AutomaticLevelScaling.setSettings if AutomaticLevelScaling.settings[:temporary]
 }
 
 #  Set map level when player enters a map

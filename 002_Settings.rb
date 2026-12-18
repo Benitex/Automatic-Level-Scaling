@@ -52,6 +52,7 @@ module LevelScalingSettings
     # Specific pokemon
     :AttackGreater, :AtkDefEqual, :DefenseGreater,
     :Silcoon, :Cascoon, :Ninjask,
+    :LevelBattle
   ]
 
   # The default evolution levels are used for all evolution methods that are not in the NATURAL_EVOLUTION_METHODS array

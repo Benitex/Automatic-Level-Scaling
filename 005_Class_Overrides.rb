@@ -24,7 +24,7 @@ class Pokemon
   EVOLUTION_METHOD = 1
   EVOLUTION_PARAMETER = 2
 
-  def scale(new_level = nil)
+  def scale(new_level = nil, update_moves = true)
     new_level = AutomaticLevelScaling.getScaledLevel if new_level.nil?
     new_level = new_level.clamp(1, GameData::GrowthRate.max_level)
     return if !AutomaticLevelScaling.shouldScaleLevel?(self.level, new_level)
@@ -32,7 +32,7 @@ class Pokemon
     self.level = new_level
     self.scaleEvolutionStage if AutomaticLevelScaling.settings[:automatic_evolutions]
     self.calc_stats
-    self.reset_moves if AutomaticLevelScaling.settings[:update_moves]
+    self.reset_moves if update_moves
   end
 
   def scaleEvolutionStage

@@ -1,5 +1,5 @@
 Name         = Automatic Level Scaling
-Version      = 1.6.3
+Version      = 1.6.4
 Website      = https://github.com/Benitex/Automatic-Level-Scaling
 Credits      = Benitex, Joltik, Umbreon
 #===============================================================================
@@ -65,7 +65,6 @@ Credits      = Benitex, Joltik, Umbreon
 # can be positioned in any order, use a value of the type indicated after the parameter name.
 # 
 # AutomaticLevelScaling.setSettings(
-#   update_moves: boolean,
 #   automatic_evolutions: boolean,
 #   include_previous_stages: boolean,
 #   proportional_scaling: boolean,
@@ -78,7 +77,6 @@ Credits      = Benitex, Joltik, Umbreon
 # )
 #
 # Setting                       Description
-# "updateMoves"                 Set to false if you want to use the pre-defined moves in the PBS.
 # "proportionalScaling"         When true, Takes original level differences from the PBS into consideration when scaling levels.
 # "automaticEvolutions"         Set to false if you don't want pokemon automatically evolving.
 # "includeNonNaturalEvolutions" Set to false if you want to disable evolution for pokemon that evolve with evolution stones, happiness, etc.
