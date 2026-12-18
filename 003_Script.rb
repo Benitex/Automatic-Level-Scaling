@@ -18,7 +18,6 @@ class AutomaticLevelScaling
     only_scale_if_lower: LevelScalingSettings::ONLY_SCALE_IF_LOWER,
     save_trainer_parties: LevelScalingSettings::SAVE_TRAINER_PARTIES,
     use_map_level_for_wild_pokemon: LevelScalingSettings::USE_MAP_LEVEL_FOR_WILD_POKEMON,
-    update_moves: true
   }
 
   def self.difficulty=(id)
@@ -95,7 +94,7 @@ class AutomaticLevelScaling
       if !value.is_a?(Integer)
         raise _INTL("\"{1}\" requires an integer value, but {2} was provided.", setting, value)
       end
-    when "updateMoves", "automaticEvolutions", "includeNonNaturalEvolutions", "includePreviousStages", "includeNextStages",
+    when "automaticEvolutions", "includeNonNaturalEvolutions", "includePreviousStages", "includeNextStages",
         "proportionalScaling", "onlyScaleIfHigher", "onlyScaleIfLower", "saveTrainerParties", "useMapLevelForWildPokemon"
       if !(value.is_a?(FalseClass) || value.is_a?(TrueClass))
         raise _INTL("\"{1}\" requires a boolean value, but {2} was provided.", setting, value)
@@ -110,8 +109,6 @@ class AutomaticLevelScaling
 
     @@settings[:temporary] = true
     case setting
-    when "updateMoves"
-      @@settings[:update_moves] = value
     when "automaticEvolutions"
       @@settings[:automatic_evolutions] = value
     when "includeNonNaturalEvolutions"
@@ -139,7 +136,6 @@ class AutomaticLevelScaling
 
   def self.setSettings(
     temporary: false,
-    update_moves: true,
     automatic_evolutions: LevelScalingSettings::AUTOMATIC_EVOLUTIONS,
     include_non_natural_evolutions: LevelScalingSettings::INCLUDE_NON_NATURAL_EVOLUTIONS,
     include_previous_stages: LevelScalingSettings::INCLUDE_PREVIOUS_STAGES,
@@ -153,7 +149,6 @@ class AutomaticLevelScaling
     use_map_level_for_wild_pokemon: LevelScalingSettings::USE_MAP_LEVEL_FOR_WILD_POKEMON
   )
     @@settings[:temporary] = temporary
-    @@settings[:update_moves] = update_moves
     @@settings[:first_evolution_level] = first_evolution_level
     @@settings[:second_evolution_level] = second_evolution_level
     @@settings[:proportional_scaling] = proportional_scaling

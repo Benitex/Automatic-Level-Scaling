@@ -32,12 +32,17 @@ EventHandlers.add(:on_trainer_load, :automatic_level_scaling,
     end
 
     avarage_level = trainer.party_avarage_level
-    for pokemon in trainer.party do
+    trainer_data = GameData::Trainer.try_get(trainer.trainer_type, trainer.name, trainer.version)
+
+    trainer.party.each_with_index do |pokemon, index|
+      # Checks if moves were defined in the pbs for this pokemon
+      should_update_moves = trainer_data.nil? || trainer_data.pokemon[index][:moves].nil? || trainer_data.pokemon[index][:moves].empty?
+
       if AutomaticLevelScaling.settings[:proportional_scaling]
         difference_from_average = pokemon.level - avarage_level
-        pokemon.scale(AutomaticLevelScaling.getScaledLevel + difference_from_average)
+        pokemon.scale(AutomaticLevelScaling.getScaledLevel + difference_from_average, should_update_moves)
       else
-        pokemon.scale
+        pokemon.scale(nil, should_update_moves)
       end
     end
 

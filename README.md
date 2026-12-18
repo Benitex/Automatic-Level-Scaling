@@ -43,11 +43,10 @@ You can use the function `AutomaticLevelScaling.setTemporarySetting(setting, val
 
 `AutomaticLevelScaling.setSettings` is an alternative that does not automatically revert changes after the next battle, and they will be permanent until the game is closed or new changes are made. You can use the `temporary` parameter to revert the changes after the battle. If you don't use it, don't forget to change them back to the original settings after the battle or series of battles. All arguments are optional and can be positioned in any order, use a value of the type indicated after the parameter name.
 
-`AutomaticLevelScaling.setSettings(temporary: boolean, update_moves: boolean, automatic_evolutions: boolean, include_previous_stages: boolean, proportional_scaling: boolean, first_evolution_level: Integer, second_evolution_level: Integer, only_scale_if_higher: boolean, only_scale_if_lower: boolean, saveTrainerParties: boolean, useMapLevelForWildPokemon: boolean)`
+`AutomaticLevelScaling.setSettings(temporary: boolean, automatic_evolutions: boolean, include_previous_stages: boolean, proportional_scaling: boolean, first_evolution_level: Integer, second_evolution_level: Integer, only_scale_if_higher: boolean, only_scale_if_lower: boolean, saveTrainerParties: boolean, useMapLevelForWildPokemon: boolean)`
 
 | Name | Description |
 | ---- | ----------- |
-| updateMoves | Set to false if you want to use the pre-defined moves in the PBS. |
 | proportionalScaling | When true, Takes original level differences from the PBS into consideration when scaling levels. |
 | automaticEvolutions | Set to false if you don't want pokemon to update their evolution stage. |
 | includeNonNaturalEvolutions | Set to false if you want to disable evolution for pokemon that evolve with evolution stones, happiness, etc. You can see and change the natural methods in the NATURAL_EVOLUTION_METHODS array in Settings.rb. |
