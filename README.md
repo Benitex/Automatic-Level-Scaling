@@ -1,6 +1,6 @@
 # Automatic Level Scaling
 
-This Pokemon Essentials v21, v20 and v19 plugin will change wild and trainer pokemon levels according to the party pokemon levels. These pokemon are also going to evolve automatically depending on their level. You can choose between 5 initial difficulty options, or easily create your own difficulty options. All these features can also be disabled if you wish.
+This Pokemon Essentials plugin will change wild and trainer pokemon levels according to the party pokemon levels. These pokemon are also going to evolve automatically depending on their level. You can choose between 5 initial difficulty options, or easily create your own difficulty options. All these features can also be disabled if you wish.
 
 ## Installation
 
@@ -32,16 +32,16 @@ Whenever you find a field where you should insert a pokemon level (except for PB
 
 There are some pre-defined difficulties, but you can add your own new ones by using the function `Difficulty.new(fixed_increase:, random_increase:)` in the DIFFICULTIES Hash in `Settings.rb`.
 
-* `fixed_increase` is a pre defined value that is always added to the level avarage
+* `fixed_increase` is a pre defined value that is always added to the level average
 * `random_increase` is a randomly selected value between 0 and the value provided
 
-Note that these variables can also store negative values. Setting them to 0 would have the same effect as calling `pbBalancedLevel($player.party)` and removing two from the average.
+Note that these variables can also store negative values. Setting them to 0 would have the same effect as calling `pbBalancedLevel($player.party) - 2`.
 
 ### Changing settings for a specific battle
 
-You can use the function `AutomaticLevelScaling.setTemporarySetting(setting, value)` to apply a temporary change to a setting for a specific battle, all changes will be reverted after the battle. This is a new way to change settings in v1.4, based on Essentials `setBattleRule` function. You can simply insert the setting name in the first parameter and the value defined in the second, you should call it multiple times if you want to apply multiple settings. You can still use the older `AutomaticLevelScaling.setSettings` function if you prefer though.
+You can use the function `AutomaticLevelScaling.setTemporarySetting(setting, value)` to apply a temporary change to a setting for a specific battle, all changes will be reverted after the battle. You can simply insert the setting name in the first parameter and the value defined in the second, you should call it multiple times if you want to apply multiple settings.
 
-`AutomaticLevelScaling.setSettings` does not automatically revert changes after the next battle and they will be permanent until the game is closed or new changes are made. You can use the `temporary` parameter to revert the changes after the battle. If you don't use it, don't forget to change them back to the original settings after the battle or series of battles. All arguments are optional and can be positioned in any order, use a value of the type indicated after the parameter name.
+`AutomaticLevelScaling.setSettings` is an alternative that does not automatically revert changes after the next battle, and they will be permanent until the game is closed or new changes are made. You can use the `temporary` parameter to revert the changes after the battle. If you don't use it, don't forget to change them back to the original settings after the battle or series of battles. All arguments are optional and can be positioned in any order, use a value of the type indicated after the parameter name.
 
 `AutomaticLevelScaling.setSettings(temporary: boolean, update_moves: boolean, automatic_evolutions: boolean, include_previous_stages: boolean, proportional_scaling: boolean, first_evolution_level: Integer, second_evolution_level: Integer, only_scale_if_higher: boolean, only_scale_if_lower: boolean, saveTrainerParties: boolean, useMapLevelForWildPokemon: boolean)`
 

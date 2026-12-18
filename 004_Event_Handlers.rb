@@ -68,12 +68,10 @@ EventHandlers.add(:on_end_battle, :update_partner_levels,
   }
 )
 
-# Resets settings after battle if they are temporaray
+# Resets settings after battle if they are temporary
 EventHandlers.add(:on_end_battle, :reset_settings,
   proc { |_decision, _canLose|
-    if AutomaticLevelScaling.settings[:temporary]
-      AutomaticLevelScaling.setSettings
-    end 
+    AutomaticLevelScaling.setSettings if AutomaticLevelScaling.settings[:temporary]
   }
 )
 
